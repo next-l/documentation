@@ -458,6 +458,19 @@ image::1.1/search_result_full_tsv_1.png[TSV]
 * 出力されるTSVの例：xref:enju_webapi_1.adoc#example-bib-tsv[「書誌と所蔵のTSVの例」（Web APIマニ ュアル）]
 * 出力される項目の詳細：xref:enju_webapi_1.adoc#bib-tsv-export[書誌と所蔵のTSVの項目（Web APIマニ ュアル）]
 
+[[bib-iiif-manifest]]
+==== IIIF Manifest形式で書き出し
+
+該当する書誌情報に関連付けられた画像ファイルが存在する場合、IIIFマニフェストを出力することができます。
+
+. 書き出しをしたい書誌詳細画面を表示させます。[IIIF Manifest]リンクをクリックします
++
+image::1.5/search_result_full_iiif.png[IIIF Manifest]
+
+. IIIF Manifest (JSON) 形式のファイルがダウンロードできます。
++
+* 出力されるJSON形式の例：xref:enju_webapi_5.adoc#example-iiif-manifest[「IIIFマニフェストの例」（Web APIマニ ュアル）]
+
 === 検索結果詳細を電子メールで送る
 
 メールアドレスを登録しており、ログインしていると、検索結果詳細を電子メールで送ることができます。

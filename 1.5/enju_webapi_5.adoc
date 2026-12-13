@@ -1,0 +1,79 @@
+---
+title: 第5章 画像情報を取得・操作する (IIIF)
+parent: Next-L Enju Web APIマニュアル
+grand_parent: Next-L Enju Leaf 1.5 マニュアル
+---
+
+:toc: macro
+
+toc::[]
+
+== 画像情報を取得・操作する（IIIF）
+
+Enjuは、書誌情報に添付された画像を共通した方法で扱うためのAPIとして、デジタルアーカイブ等で使われる画像情報用APIの International Image Interoperability Framework (IIIF) に対応しています。
+
+IIIFの詳細については、 https://iiif.io/[IIIF公式サイト]をご覧ください。
+
+Enjuは Presentation API 3.0, IIIF Image API 3.0 に対応しています。
+
+ただし、Enju Leaf 1.5系においては、画面上でIIIFから画像表示を行うIIIFビューア機能は搭載していません（link:https://github.com/next-l/enju_leaf/issues/1339[#1339]）。
+
+=== 画像情報を取得する（IIIF Presentation API）
+
+Enjuの資料に関連付けて登録された画像（図書の表紙など）の情報を共通の方法で取得できます。
+画像の登録方法は xref:enju_operation_4.adoc#add-image[画像を登録する（運用マニュアル）] をご覧ください。
+
+1. 画像情報が関連付けられた書誌詳細画面を表示します。
+2. 書誌詳細画面のアドレス欄のURLを書き換えて +/presentation/__id__.json+ とします。
++
+  例：
+  （変更前） http://localhost:8080/manifestation/1
+  （変更後） http://localhost:8080/iiif_presentations/1.json
++
+※書誌詳細画面の右メニューの[IIIF Manifest]リンクをクリックした先のURLと同様です（詳細：xref:enju_user_1.adoc#bib-iiif-manifest[利用者マニュアル「IIIF Manifest形式で書き出し」]）。
++
+3. この書誌詳細情報に登録されている画像のIIIFマニフェストが表示されます。
+
+[[example-iiif-manifest]]
+==== IIIFマニフェストの例
+
+[source,json]
+----
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "type": "Manifest",
+  "id": "http://web:3000/iiif_presentations/1",
+  "label": "みんなのウパっち",
+  "summary": "",
+  "items": [
+    {
+      "id": "http://web:3000/picture_files/1",
+      "type": "Canvas",
+      "label": "ウパっち.png",
+      "width": 1437,
+      "height": 808,
+      "format": "image/png",
+      "items": [
+        {
+          "id": "http://web:3000/picture_files/1",
+          "type": "AnnotationPage",
+          "items": [
+            {
+              "id": "http://web:3000/picture_files/1",
+              "type": "Annotation",
+              "body": {
+                "id": "http://localhost:8182/iiif/3/1/full/max/0/default.jpg",
+                "type": "Image",
+                "width": 1437,
+                "height": 808,
+                "format": "image/png"
+              },
+              "target": "http://web:3000/picture_files/1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+----

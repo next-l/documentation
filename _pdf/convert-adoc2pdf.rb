@@ -104,7 +104,7 @@ if File.expand_path($0) == File.expand_path(__FILE__)
     #warn "version: #{version_dir}"
 
     source_files = source_files_for(input_file, base_name, base_dir, version_dir)
-    current_hash = hash_files(source_files)
+    current_hash = hash_files(source_files + [input_file])
     cache_key = input_file
     if File.exist?(output_pdf) and cache.dig(cache_key, "hash") == current_hash
       warn "skip: PDF is up to date"

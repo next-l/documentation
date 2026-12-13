@@ -77,3 +77,38 @@ Enjuの資料に関連付けて登録された画像（図書の表紙など）�
   ]
 }
 ----
+
+=== 画像を操作する (Image API)
+
+Enjuの資料に関連付けて登録された画像（図書の表紙など）を変換指定して取り出したりできます。
+
+Enjuでは https://cantaloupe-project.github.io/[Cantaloupe] サーバのよる画像処理に対応しています。
+
+Enjuの標準設定では、IIIF Image APIは http://localhost:8182/iiif/3/ 以下にて提供されます。
+
+この基本URIに対して、以下のURLパスを指定することにより、必要な情報・画像を取得できます。
+
+* +__{identifier}__/info.json : 画像情報の取得
+* +__{identifier}__/__{region}__/__{size}__/__{rotation}__/__{quality}__.__{format}__+ : 変換済み画像の取得
+
+ここで +__{identifier}__+ は、Enju上の画像情報IDに対応します。
+画像の一覧ページから、詳細画面を表示したURLアドレス欄を確認してください。
+
+1. 書誌詳細画面にて「画像ファイルの一覧」をクリックする。
++
+image::1.5/search_result_full_picture_files.png["[画像ファイルの一覧]をクリック"]
++
+2. 画像ファイルの一覧から、対象とする画像ファイルを選択して、「表示」をクリックする。
++
+image::1.5/picture_files.png[画像ファイルの[表示]をクリック]
++
+3. 対象とする画像ファイルの詳細画面を表示する。
++
+image::1.5/picture_files_1.png[画像ファイルの表示]
+
+詳細画面のURLと IIIF Image API のサーバは以下のように対応しています。
+
+（詳細画面のURL） http://localhost:8080/picture_files/1
+（IIIF Image APIのURL例）
+* http://localhost:8182/iiif/1/info.json
+* http://localhost:8182/iiif/1/full/max/0/default.png

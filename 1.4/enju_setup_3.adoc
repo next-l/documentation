@@ -282,11 +282,11 @@ image::1.1/image_initial_024_2.png[背ラベル]
 
 1. 本棚の一覧において、右メニューにある図書館のいずれかを一つ選択すると、本棚一覧の左側に順序の並べ替え用のアイコン↑↓が出現します。
 +
-image:1.4/shelf-library-select.png
+image:1.4/shelf-library-select.png[本棚の出現順序を変更する図書館を選択]
 +
 2. 上矢印（↑）アイコンをクリックすると当該本棚の順序が上位に繰り上がり、下矢印（↓）アイコンをクリックする本棚の順序が下位に下がります。
 +
-image:1.4/shelf-order.png
+image:1.4/shelf-order.png[本棚順序を変更する矢印をクリック]
 
 [[setup-user-groups]]
 === 利用者グループを設定する
